@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Genfilekanji — Xuất PDF luyện viết tiếng Nhật</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Genfilekanji — Xóa mù kanji, chiết tự</h1>
+    <p class="subtitle">Dán JSON danh sách từ vựng bên dưới rồi bấm "Xuất PDF".</p>
+
+    <textarea id="jsonInput" spellcheck="false" placeholder='[
+  {
+    "word": "新聞",
+    "reading": "しんぶん",
+    "hanviet": "TÂN VĂN",
+    "meaning": "Báo",
+    "example": "父は新聞を読みます",
+    "exampleVi": "Bố tôi đang đọc báo"
+  }
+]'></textarea>
+
+    <div class="actions">
+      <button id="exportBtn">Xuất PDF</button>
+      <span id="status" class="status"></span>
+    </div>
+
+    <div id="errorBox" class="error-box" hidden></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Noto Sans JP', 'Noto Sans', sans-serif;
+  color: #1a1a1a;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 6mm;
+}
+
+.vocab-block {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.block-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8mm;
+  margin-bottom: 2mm;
+}
+
+.block-header__left {
+  flex: 0 0 auto;
+}
+
+.block-header__right {
+  flex: 1 1 auto;
+  text-align: right;
+  min-width: 0;
+}
+
+.word-main {
+  font-size: 20pt;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.word-sub {
+  font-size: 10pt;
+  font-weight: 400;
+  color: #333;
+  margin-top: 0.5mm;
+}
+
+.word-sub--kana {
+  font-style: italic;
+}
+
+.example-jp {
+  font-size: 12pt;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.example-vi {
+  font-size: 9pt;
+  font-style: italic;
+  color: #333;
+  margin-top: 0.5mm;
+}
+
+.grid-row {
+  display: flex;
+  flex-wrap: nowrap;
+}
+
+/*
+ * Luoi o duoc ve bang 1 anh SVG nen (thay vi CSS border-style:dashed +
+ * pseudo-element): Chromium's print-to-PDF pipeline co bug ngam - voi nhieu
+ * phan tu dung border dashed/pseudo-element, no se ngung ve tiep noi dung
+ * sau mot nguong nhat dinh (cell sau bi cat cut, khong loi). Dung anh SVG
+ * nen tranh duoc loi nay hoan toan.
+ */
+.grid-cell {
+  position: relative;
+  flex: 0 0 auto;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.grid-cell--kanji {
+  background-image: var(--grid-cell-bg-kanji);
+}
+
+.grid-cell--kana {
+  background-image: var(--grid-cell-bg-kana);
+}
+
+.grid-cell__char {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  color: #000;
+  /* font-size duoc set inline theo kich thuoc o, xem template.ts */
+}

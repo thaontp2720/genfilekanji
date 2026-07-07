@@ -1,0 +1,21 @@
+{
+  "name": "genfilekanji",
+  "version": "1.0.0",
+  "description": "Tool sinh file PDF luyen viet tay tieng Nhat (kanji/hiragana) theo phong cach xoa mu kanji - chiet tu",
+  "private": true,
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc && node scripts/copy-assets.js",
+    "start": "node dist/server.js",
+    "dev": "npm run build && node dist/server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "puppeteer": "^23.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.14.0",
+    "typescript": "^5.5.0"
+  }
+}
